@@ -1,0 +1,4 @@
+employee_id,hours_absent,reason
+EMP100,2.5,medical
+EMP101,1.0,meeting
+USR999,4,unknown
