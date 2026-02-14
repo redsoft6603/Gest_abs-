@@ -1,0 +1,36 @@
+version: '3.9'
+services:
+  auth-service:
+    build: ./auth_service
+    ports:
+      - '5001:5001'
+
+  attendance-service:
+    build: ./attendance_service
+    ports:
+      - '5002:5002'
+
+  reporting-service:
+    build: ./reporting_service
+    ports:
+      - '5003:5003'
+
+  notification-service:
+    build: ./notification_service
+    ports:
+      - '5004:5004'
+
+  gateway-service:
+    build: ./gateway_service
+    ports:
+      - '5000:5000'
+    environment:
+      AUTH_URL: http://auth-service:5001
+      ATTENDANCE_URL: http://attendance-service:5002
+      REPORTING_URL: http://reporting-service:5003
+      NOTIFICATION_URL: http://notification-service:5004
+    depends_on:
+      - auth-service
+      - attendance-service
+      - reporting-service
+      - notification-service
